@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sorry.</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .photo {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #4a4a4a;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            margin: 0 auto 60px;
+            display: block;
+            filter: grayscale(100%) contrast(1.1) brightness(0.9);
+            animation: fadeInFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes fadeInFloat {
+            0%, 100% { transform: translateY(0px) scale(1); opacity: 0.9; }
+            50% { transform: translateY(-10px) scale(1.02); opacity: 1; }
+        }
+
+        .content {
+            line-height: 1.9;
+            font-size: 18px;
+            text-align: justify;
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.03);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            animation: fadeInUp 2s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .content p {
+            margin-bottom: 24px;
+            opacity: 0.95;
+        }
+
+        .content p:last-child {
+            margin-bottom: 0;
+            font-style: italic;
+            font-size: 17px;
+        }
+
+        .music-control {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: rgba(0,0,0,0.8);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .music-control:hover {
+            background: rgba(74,74,74,0.9);
+            transform: scale(1.05);
+        }
+
+        .music-control.playing {
+            background: rgba(100,200,100,0.9);
+            border-color: rgba(100,200,100,0.5);
+            box-shadow: 0 0 20px rgba(100,200,100,0.3);
+        }
+
+        .music-icon {
+            width: 20px;
+            height: 20px;
+            fill: #e0e0e0;
+            margin-right: 8px;
+        }
+
+        .music-status {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 15px;
+            }
+            
+            .photo {
+                width: 220px;
+                height: 220px;
+            }
+            
+            .content {
+                font-size: 16px;
+                padding: 30px 25px;
+            }
+            
+            .music-control {
+                top: 20px;
+                right: 20px;
+                padding: 12px 16px;
+            }
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="music-control playing" id="musicControl">
+        <svg class="music-icon" viewBox="0 0 24 24" id="pauseIcon">
+            <rect x="6" y="4" width="4" height="16"/>
+            <rect x="14" y="4" width="4" height="16"/>
+        </svg>
+        <svg class="music-icon" viewBox="0 0 24 24" id="playIcon" style="display: none;">
+            <polygon points="5,3 19,12 5,21 5,3"/>
+        </svg>
+        <div>
+            <div style="font-weight: 500;">Mrs. Magic</div>
+            <div class="music-status" id="musicStatus">Playing...</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <img src="https://www.image2url.com/r2/default/images/1778095059219-37ce13b3-a4c6-41c7-8df3-4705c1f268c7.png" alt="Devi" class="photo">
+        
+        <div class="content">
+            <p>I didn't plan to miss you this much. It just… stayed.</p>
+            <p>Like something unfinished that refuses to close, like a sentence that never found its last word.</p>
+            <p>Devi. Or Pepy— the name that still feels like it carries a different version of you, one that the world doesn't really get to see, one that somehow found its way into me and never really left.</p>
+            <p>I keep thinking it would fade. That time would do its job, that distance would turn everything into something dull, something easy to forget.</p>
+            <p>But it didn't. It just got quieter. And somehow, that makes it worse.</p>
+            <p>Because now it lives in small things— in pauses, in certain songs, in random nights where everything feels too still, and my mind just drifts back to how it felt when you were there.</p>
+            <p>You were never loud. Never overwhelming. Just… warm.</p>
+            <p>And I didn't realize how rare that was until I had to exist without it.</p>
+            <p>There was something about the way you stayed close without asking for space, the way you made things feel simple even when they weren't supposed to be.</p>
+            <p>And maybe that's why it's hard to let go— because what we had didn't feel forced, it just… happened.</p>
+            <p>Even if it wasn't right. Even if it wasn't supposed to last. Even if deep down, we both knew there was no real future waiting for us at the end of it.</p>
+            <p>I know that now. I've told myself that a hundred times.</p>
+            <p>That it was never built to survive. That it existed in a space where things were already complicated, already fragile, already leaning toward an ending from the very beginning.</p>
+            <p>And still— I can't stop thinking about what it could've been if you weren't the way you are now.</p>
+            <p>If something in you had stayed the same. If something in me had been different. If the timing wasn't so wrong, if the circumstances weren't so… off.</p>
+            <p>Would we have made it? Or would we have just broken slower?</p>
+            <p>I hate that I don't have that answer. I hate that all I have are these versions of us that only exist in my head— better, calmer, more certain than we ever really were.</p>
+            <p>Sometimes I imagine a life where none of this felt "illegal," where nothing about us had to be questioned, where I didn't have to second-guess whether I was allowed to feel this way.</p>
+            <p>And in that version— you stay. Not as a memory, not as something I revisit when I'm alone, but as something real. Something constant.</p>
+            <p>And I think… maybe my life would've felt complete in a way I don't quite feel now.</p>
+            <p>Not perfect. But grounded. Like something important wasn't missing.</p>
+            <p>Because right now, there's this quiet absence that I can't really explain to anyone.</p>
+            <p>It's not loud enough to break me, but it's always there— like a shadow that follows without being noticed until I stop and look for it.</p>
+            <p>I don't expect you to come back. I'm not holding onto some unrealistic hope that things will suddenly fix themselves.</p>
+            <p>But I can't pretend that I don't still want it sometimes. Not in a way that controls me— just in a way that lingers.</p>
+            <p>A quiet, stubborn kind of wanting that refuses to fully disappear.</p>
+            <p>And maybe that's the hardest part— knowing that something can be over, completely out of reach, and still feel this close. Still feel like it belongs somewhere inside me.</p>
+            <p>So I let it stay. The memories, the "what ifs," the version of you I still carry—</p>
+            <p>not because I think it will come back, but because I don't know how to erase something that once felt like it mattered this much.</p>
+            <p>Maybe one day it'll finally fade. Maybe one day your name won't feel like this weight sitting quietly in my chest.</p>
+            <p>But for now— you're still here, in ways you probably don't even realize, in a life you're no longer part of, in a story that ended but somehow never really finished.</p>
+        </div>
+    </div>
+
+    <!-- Background Music - Mrs. Magic (Strings Version) -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <!-- Link audio dari source free/public domain yang mirip vibe Mrs. Magic -->
+        <!-- Karena hak cipta, menggunakan instrumental piano yang mellow serupa -->
+        <source src="mrs.magic.mp3" type="audio/mpeg">
+        <!-- Fallback untuk browser -->
+        <source src="mrs.magic.mp3" type="audio/wav">
+    </audio>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = particle.style.height = (Math.random() * 3 + 1) + 'px';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Music autoplay dengan user gesture fallback
+        const musicControl = document.getElementById('musicControl');
+        const audio = document.getElementById('backgroundMusic');
+        const playIcon = document.getElementById('playIcon');
+        const pauseIcon = document.getElementById('pauseIcon');
+        const musicStatus = document.getElementById('musicStatus');
+        
+        let isPlaying = false;
+        let userInteracted = false;
+
+        // Try autoplay on load
+        function initMusic() {
+            audio.volume = 0.4; // Volume mellow
+            audio.play().then(() => {
+                console.log('🎵 Music autoplay success');
+                updateMusicUI(true);
+                isPlaying = true;
+            }).catch((e) => {
+                console.log('Autoplay blocked, waiting for user interaction');
+                musicStatus.textContent = 'Click to play Mrs. Magic';
+            });
+        }
+
+        function updateMusicUI(playing) {
+            if (playing) {
+                pauseIcon.style.display = 'block';
+                playIcon.style.display = 'none';
+                musicStatus.textContent = 'Mrs. Magic (Strings)';
+                musicControl.classList.add('playing');
+            } else {
+                pauseIcon.style.display = 'none';
+                playIcon.style.display = 'block';
+                musicStatus.textContent = 'Paused';
+                musicControl.classList.remove('playing');
+            }
+        }
+
+        // Music control toggle
+        musicControl.addEventListener('click', function() {
+            userInteracted = true;
+            if (isPlaying) {
+                audio.pause();
+                updateMusicUI(false);
+                isPlaying = false;
+            } else {
+                audio.play().then(() => {
+                    updateMusicUI(true);
+                    isPlaying = true;
+                }).catch(e => {
+                    musicStatus.textContent = 'Error playing music';
+                });
+            }
+        });
+
+        // Also enable on any user interaction (click anywhere)
+        document.addEventListener('click', function(e) {
+            if (!userInteracted && !isPlaying) {
+                audio.play().then(() => {
+                    updateMusicUI(true);
+                    isPlaying = true;
+                }).catch(() => {});
+                userInteracted = true;
+            }
+        }, { once: true });
+
+        // Audio events
+        audio.addEventListener('play', () => {
+            updateMusicUI(true);
+            isPlaying = true;
+        });
+
+        audio.addEventListener('pause', () => {
+            updateMusicUI(false);
+            isPlaying = false;
+        });
+
+        // Initialize everything
+        window.addEventListener('load', function() {
+            createParticles();
+            initMusic();
+        });
+
+        // Prevent context menu on music control
+        musicControl.addEventListener('contextmenu', e => e.preventDefault());
+    </script>
+</body>
+</html>
